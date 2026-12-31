@@ -33,29 +33,48 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Verify project configuration
-        run: |
-          echo "Current directory:"
-          pwd
-
-          echo "Project files:"
-          ls -la
-
-          echo "Next.js configuration:"
-          cat next.config.ts
-
-          echo "Package build script:"
-          node -p "require('./package.json').scripts.build"
-
       - name: Build Next.js
         run: npm run build
 
       - name: Verify static export
         shell: bash
         run: |
-          echo "Checking generated files..."
+          echo 'Checking generated files'
           ls -la
 
-          if [ ! -d "out" ]; then
-            echo "::error::The out directory was not generated."
-            echo "Check next.config.ts and the build 
+          if [ ! -d out ]; then
+            echo 'ERROR: The out directory was not generated'
+            exit 1
+          fi
+
+          echo 'Contents of out directory'
+          ls -la out
+
+          if [ ! -f out/index.html ]; then
+            echo 'ERROR: out/index.html was not generated'
+            exit 1
+          fi
+
+          echo 'Static export verified successfully'
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./out
+
+  deploy:
+    name: Deploy Website
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
