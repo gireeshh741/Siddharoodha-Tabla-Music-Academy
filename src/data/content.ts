@@ -1,9 +1,9 @@
 export const images = {
- hero:"/images/hero-music.jpg",
- tabla:"/images/tabla-stage.jpg",
- teacher:"/images/teacher-performance.jpg",
- class:"/images/music-detail.jpg",
- performance:"/images/performance.jpg"
+ hero:"/Siddharoodha-Tabla-Music-Academy/images/hero-music.jpg",
+ tabla:"/Siddharoodha-Tabla-Music-Academy/images/tabla-stage.jpg",
+ teacher:"/Siddharoodha-Tabla-Music-Academy/images/teacher-performance.jpg",
+ class:"/Siddharoodha-Tabla-Music-Academy/images/music-detail.jpg",
+ performance:"/Siddharoodha-Tabla-Music-Academy/images/performance.jpg"
 };
 export const courses = [
  {tag:"TABLA",title:"Beginner Tabla",level:"Foundation",text:"Build a steady foundation in posture, strokes, bols and basic taal.",image:images.tabla,href:"/courses/tabla"},
